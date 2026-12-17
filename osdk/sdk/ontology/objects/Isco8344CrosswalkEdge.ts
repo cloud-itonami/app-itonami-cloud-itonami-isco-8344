@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewShiftAssignment } from './CrewShiftAssignment.js';
-import type { MaintenanceOrder } from './MaintenanceOrder.js';
-import type { WarehouseZone } from './WarehouseZone.js';
+import type { Isco8344ConceptNode } from './Isco8344ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LiftingTruckFleetRecord {
+export namespace Isco8344CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastServiceDate'
-    | 'loadCapacityKg'
-    | 'operationalStatus'
-    | 'safetyInspectionPassed'
-    | 'truckDesignation'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shiftAssignments: CrewShiftAssignment.ObjectSet;
-    readonly truckRecord: $SingleLinkAccessor<MaintenanceOrder>;
-    readonly zoneAssignments: WarehouseZone.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8344ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,15 @@ export namespace LiftingTruckFleetRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +82,33 @@ export namespace LiftingTruckFleetRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastServiceDate'
+     *   display name: 'MappingRelation'
      */
-    readonly lastServiceDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoadCapacityKg'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly loadCapacityKg: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyInspectionPassed'
+     *   display name: 'TargetConceptCode'
      */
-    readonly safetyInspectionPassed: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TruckDesignation'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly truckDesignation: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace LiftingTruckFleetRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LiftingTruckFleetRecord, LiftingTruckFleetRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8344CrosswalkEdge, Isco8344CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LiftingTruckFleetRecord.Props = keyof LiftingTruckFleetRecord.Props,
-  > = $Osdk.Instance<LiftingTruckFleetRecord, OPTIONS, K>;
+    K extends keyof Isco8344CrosswalkEdge.Props = keyof Isco8344CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8344CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LiftingTruckFleetRecord.Props = keyof LiftingTruckFleetRecord.Props,
+    K extends keyof Isco8344CrosswalkEdge.Props = keyof Isco8344CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LiftingTruckFleetRecord extends $ObjectTypeDefinition {
+export interface Isco8344CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LiftingTruckFleetRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8344CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LiftingTruckFleetRecord.ObjectSet;
-    props: LiftingTruckFleetRecord.Props;
-    linksType: LiftingTruckFleetRecord.Links;
-    strictProps: LiftingTruckFleetRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LiftingTruckFleetRecord';
-    description: 'A service and safety record for an individual lifting truck (forklift) in the warehouse fleet.';
-    displayName: 'Lifting Truck Fleet Record';
+    objectSet: Isco8344CrosswalkEdge.ObjectSet;
+    props: Isco8344CrosswalkEdge.Props;
+    linksType: Isco8344CrosswalkEdge.Links;
+    strictProps: Isco8344CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8344CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8344 concepts to external registries.';
+    displayName: 'ISCO-8344 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,30 @@ export interface LiftingTruckFleetRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shiftAssignments: $ObjectMetadata.Link<CrewShiftAssignment, true>;
-      truckRecord: $ObjectMetadata.Link<MaintenanceOrder, false>;
-      zoneAssignments: $ObjectMetadata.Link<WarehouseZone, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco8344ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface LiftingTruckFleetRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +217,33 @@ export interface LiftingTruckFleetRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastServiceDate'
+       *   display name: 'MappingRelation'
        */
-      lastServiceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoadCapacityKg'
+       *   display name: 'OntologyVerificationState'
        */
-      loadCapacityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyInspectionPassed'
+       *   display name: 'TargetConceptCode'
        */
-      safetyInspectionPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TruckDesignation'
+       *   display name: 'TargetSchemeCode'
        */
-      truckDesignation: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface LiftingTruckFleetRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LiftingTruckFleetRecord';
+    rid: 'ri.Isco8344CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LiftingTruckFleetRecord = {
+export const Isco8344CrosswalkEdge = {
   type: 'object',
-  apiName: 'LiftingTruckFleetRecord',
+  apiName: 'Isco8344CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LiftingTruckFleetRecord',
+    rid: 'ri.Isco8344CrosswalkEdge',
   },
-} satisfies LiftingTruckFleetRecord & { internalDoNotUseMetadata: { rid: string } } as LiftingTruckFleetRecord;
+} satisfies Isco8344CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8344CrosswalkEdge;
